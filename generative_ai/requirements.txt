@@ -1,0 +1,13 @@
+langchain>=1.2.0
+langgraph>=1.1.0
+langchain-core>=1.6.0
+langchain-google-genai>=4.0.0
+google-genai>=2.0.0
+faiss-cpu>=1.9.0
+sentence-transformers>=3.0.0
+sqlglot>=25.0.0
+sqlalchemy>=2.0.30
+psycopg[binary]>=3.2.0
+pydantic>=2.7.0
+pydantic-settings>=2.2.0
+pytest>=8.0.0

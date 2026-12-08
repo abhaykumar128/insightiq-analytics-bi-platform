@@ -1,0 +1,91 @@
+version: '3.8'
+
+services:
+  # ----------------------------------------------------------------------------
+  # 1. PostgreSQL Relational Analytics Warehouse
+  # ----------------------------------------------------------------------------
+  warehouse:
+    image: postgres:16-alpine
+    container_name: analytics_bi_warehouse
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-analytics_warehouse}
+      POSTGRES_USER: ${POSTGRES_USER:-analytics_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secure_dev_password_123}
+      POSTGRES_PORT: 5432
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-analytics_user} -d ${POSTGRES_DB:-analytics_warehouse}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - analytics_network
+
+  # ----------------------------------------------------------------------------
+  # 2. FastAPI Analytics & Orchestration Backend
+  # ----------------------------------------------------------------------------
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: analytics_bi_backend
+    restart: unless-stopped
+    depends_on:
+      warehouse:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: production
+      API_V1_STR: /api/v1
+      PROJECT_NAME: "Analytics Intelligence Platform"
+      POSTGRES_HOST: warehouse
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-analytics_warehouse}
+      POSTGRES_USER: ${POSTGRES_USER:-analytics_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secure_dev_password_123}
+      CORS_ORIGINS: '["http://localhost:3000","http://127.0.0.1:3000","http://frontend"]'
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - analytics_network
+
+  # ----------------------------------------------------------------------------
+  # 3. React + TypeScript Enterprise Analytics Frontend
+  # ----------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: analytics_bi_frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+    networks:
+      - analytics_network
+
+networks:
+  analytics_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local

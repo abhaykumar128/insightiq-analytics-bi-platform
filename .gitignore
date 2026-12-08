@@ -1,0 +1,117 @@
+# ==========================================
+# Byte-compiled / optimized / DLL files
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ==========================================
+# Python Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==========================================
+# Testing & Type Checking Caches
+# ==========================================
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# Node / Frontend Dependencies & Builds
+# ==========================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ==========================================
+# Build Artifacts & Distribution Folders
+# ==========================================
+build/
+dist/
+out/
+.next/
+*.egg-info/
+*.egg
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.cert
+
+# ==========================================
+# Uploaded & Sensitive Datasets
+# ==========================================
+data/raw/*
+!data/raw/.gitkeep
+data/staging/*
+!data/staging/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/rejected/*
+!data/rejected/.gitkeep
+data/workspaces/*
+data/sample/*
+generative_ai/rag/vector_store/*
+generative_ai/memory/*.db
+machine_learning/artifacts/*.pt
+machine_learning/artifacts/*.joblib
+machine_learning/artifacts/*.pkl
+*.csv
+*.parquet
+*.xlsx
+*.xls
+*.zip
+*.tar.gz
+*.json.gz
+
+# ==========================================
+# Local Database Volumes & Data Storage
+# ==========================================
+postgres_data/
+pgdata/
+*.sqlite
+*.sqlite3
+*.db
+
+# ==========================================
+# Logs & Temporary Files
+# ==========================================
+logs/
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+
+# ==========================================
+# Operating System & IDE Files
+# ==========================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# ==========================================
+# Power BI Local User Files
+# ==========================================
+*.pbix.user
+*.pbit.user

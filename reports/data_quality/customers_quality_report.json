@@ -1,0 +1,109 @@
+{
+  "dataset_name": "customers",
+  "evaluation_timestamp": "2026-11-23T04:56:08.739545+00:00",
+  "total_records_evaluated": 2,
+  "overall_quality_score": 100.0,
+  "category_scores": {
+    "completeness": 100.0,
+    "uniqueness": 100.0,
+    "validity": 100.0,
+    "consistency": 100.0,
+    "referential_integrity": 100.0
+  },
+  "weights_used": {
+    "completeness": 0.5,
+    "uniqueness": 0.3,
+    "validity": 0.1,
+    "consistency": 0.05,
+    "referential_integrity": 0.05
+  },
+  "summary": {
+    "total_checks": 10,
+    "passed": 9,
+    "failed": 0,
+    "warnings": 0,
+    "not_applicable": 1
+  },
+  "checks": [
+    {
+      "category": "completeness",
+      "check_name": "pk_completeness_customer_id",
+      "status": "PASSED",
+      "failed_count": 0,
+      "score": 100.0,
+      "message": "Column 'customer_id' has 0 missing values."
+    },
+    {
+      "category": "completeness",
+      "check_name": "column_completeness_customer_id",
+      "status": "PASSED",
+      "failed_count": 0,
+      "score": 100.0,
+      "message": "Column 'customer_id' has 0 nulls (0.00%)."
+    },
+    {
+      "category": "completeness",
+      "check_name": "column_completeness_customer_unique_id",
+      "status": "PASSED",
+      "failed_count": 0,
+      "score": 100.0,
+      "message": "Column 'customer_unique_id' has 0 nulls (0.00%)."
+    },
+    {
+      "category": "completeness",
+      "check_name": "column_completeness_customer_zip_code_prefix",
+      "status": "PASSED",
+      "failed_count": 0,
+      "score": 100.0,
+      "message": "Column 'customer_zip_code_prefix' has 0 nulls (0.00%)."
+    },
+    {
+      "category": "completeness",
+      "check_name": "column_completeness_customer_city",
+      "status": "PASSED",
+      "failed_count": 0,
+      "score": 100.0,
+      "message": "Column 'customer_city' has 0 nulls (0.00%)."
+    },
+    {
+      "category": "completeness",
+      "check_name": "column_completeness_customer_state",
+      "status": "PASSED",
+      "failed_count": 0,
+      "score": 100.0,
+      "message": "Column 'customer_state' has 0 nulls (0.00%)."
+    },
+    {
+      "category": "uniqueness",
+      "check_name": "primary_key_uniqueness_customer_id",
+      "status": "PASSED",
+      "failed_count": 0,
+      "score": 100.0,
+      "message": "Found 0 duplicate records on ['customer_id']."
+    },
+    {
+      "category": "validity",
+      "check_name": "general_schema_validity",
+      "status": "PASSED",
+      "failed_count": 0,
+      "score": 100.0,
+      "message": "All columns conform to registered schema data types."
+    },
+    {
+      "category": "consistency",
+      "check_name": "customer_state_2_letter_code",
+      "status": "PASSED",
+      "failed_count": 0,
+      "score": 100.0,
+      "message": "Found 0 invalid state abbreviations in 'customer_state'."
+    },
+    {
+      "category": "referential_integrity",
+      "check_name": "customers_isolated_referential_check",
+      "status": "NOT_APPLICABLE",
+      "failed_count": 0,
+      "score": 100.0,
+      "message": "Parent dataset context was not supplied; evaluated in isolation."
+    }
+  ]
+}
