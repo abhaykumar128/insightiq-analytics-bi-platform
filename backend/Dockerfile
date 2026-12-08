@@ -19,6 +19,7 @@ COPY backend/requirements.txt /app/backend/requirements.txt
 COPY machine_learning/requirements.txt /app/machine_learning/requirements.txt
 COPY generative_ai/requirements.txt /app/generative_ai/requirements.txt
 RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && \
     pip install --no-cache-dir -r /app/backend/requirements.txt \
     -r /app/machine_learning/requirements.txt \
     -r /app/generative_ai/requirements.txt
