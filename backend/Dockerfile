@@ -29,7 +29,9 @@ COPY etl/ /app/etl/
 COPY database/ /app/database/
 COPY machine_learning/ /app/machine_learning/
 COPY generative_ai/ /app/generative_ai/
-COPY data/ /app/data/
+
+# Create empty data directories (actual data lives in the database, not local files)
+RUN mkdir -p /app/data/raw /app/data/staging /app/data/processed /app/data/rejected /app/data/sample
 
 # Set Python path to include root /app so etl, ml, generative_ai, and backend are mutually discoverable
 ENV PYTHONPATH="/app:/app/backend"
