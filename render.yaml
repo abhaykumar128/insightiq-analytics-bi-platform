@@ -1,0 +1,53 @@
+services:
+  # ============================================================
+  # FastAPI Backend Service — InsightIQ Analytics Platform
+  # Deployed on Render as a Docker web service
+  # ============================================================
+  - type: web
+    name: insightiq-backend
+    runtime: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: .
+    rootDir: .
+    plan: free
+    region: oregon
+    branch: main
+
+    envVars:
+      # -- App Settings --
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "False"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: HOST
+        value: "0.0.0.0"
+      - key: PORT
+        value: "8000"
+
+      # -- Security --
+      - key: SECRET_KEY
+        generateValue: true        # Render auto-generates a secure random value
+
+      # -- Database (Supabase PostgreSQL) --
+      # Set these manually in Render dashboard → Environment after deploy
+      - key: DATABASE_URL
+        sync: false                # postgresql+psycopg://user:pass@host:5432/postgres
+      - key: ASYNC_DATABASE_URL
+        sync: false                # postgresql+asyncpg://user:pass@host:5432/postgres
+
+      # -- CORS: set to your Vercel frontend URL after deploy --
+      - key: CORS_ORIGINS
+        sync: false                # e.g. https://insightiq.vercel.app
+
+      # -- AI / LLM --
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-1.5-flash
+
+    healthCheckPath: /health
+    autoDeploy: true
